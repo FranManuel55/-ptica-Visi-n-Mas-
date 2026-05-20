@@ -1,0 +1,44 @@
+---
+import Container from '../ui/Container.astro';
+
+const brands = [
+  'Ray-Ban',
+  'Oakley',
+  'Persol',
+  'Vogue',
+  'Carrera',
+  'Tom Ford',
+  'Prada',
+  'Gucci',
+  'Armani',
+  'Police',
+  'Vulk',
+  'Rusty',
+];
+---
+
+<section id="marcas" class="relative py-16 lg:py-20 border-y border-neutral-200 bg-warm-50">
+  <Container>
+    <div class="text-center mb-10 reveal">
+      <span class="eyebrow">Marcas que confían en nosotros</span>
+      <p class="display-h3 text-neutral-500 mt-4 max-w-2xl mx-auto font-light italic">
+        Trabajamos con las mejores marcas del mercado mundial
+      </p>
+    </div>
+  </Container>
+
+  <div class="marquee reveal">
+    <div class="marquee-content">
+      {brands.map(brand => (
+        <span class="font-display text-2xl lg:text-3xl text-neutral-400 hover:text-secondary transition-colors duration-500 tracking-tight whitespace-nowrap">
+          {brand}
+        </span>
+      ))}
+      {brands.map(brand => (
+        <span class="font-display text-2xl lg:text-3xl text-neutral-400 hover:text-secondary transition-colors duration-500 tracking-tight whitespace-nowrap" aria-hidden="true">
+          {brand}
+        </span>
+      ))}
+    </div>
+  </div>
+</section>

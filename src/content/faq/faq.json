@@ -1,0 +1,36 @@
+{
+  "faq": [
+    {
+      "question": "¿Cuáles son los métodos de pago disponibles?",
+      "answer": "Aceptamos efectivo, débito y todas las tarjetas de crédito. Además, ofrecemos descuentos especiales para pagos en efectivo y débito. Consultanos por nuestros planes de financiación."
+    },
+    {
+      "question": "¿Hacen exámenes de la vista?",
+      "answer": "Sí! Contamos con profesionales especializados en optometría. Realizamos exámenes completos de la vista para determinar tu graduación exacta y detectar cualquier anomalía visual."
+    },
+    {
+      "question": "¿Cuánto tiempo tarda la adaptación de lentes de contacto?",
+      "answer": "El tiempo de adaptación varía según cada persona, pero generalmente entre 1 y 2 semanas. Te enseñamos paso a paso cómo colocarlos y cuidarlos para que te sientés cómodo."
+    },
+    {
+      "question": "¿Tienen garantía en los productos?",
+      "answer": "Todos nuestros productos tienen garantía de fabricación. Los marcos tienen garantía de 6 meses a 1 año según la marca. Los lentes tienen garantía por defectos de fabricación."
+    },
+    {
+      "question": "¿Puedo hacer cambios o devoluciones?",
+      "answer": "Sí, podés hacer cambios dentro de los 30 días siempre que el producto esté en perfectas condiciones y con su packaging original. Para lentes con receta, consultá condiciones específicas."
+    },
+    {
+      "question": "¿Trabajan con todas las obras sociales?",
+      "answer": "Trabajamos con las principales obras sociales y prepagas del país. Te recomendamos consultar antes de venir para confirmar si trabajamos con tu obra social específica."
+    },
+    {
+      "question": "¿Cómo cuido mis lentes correctamente?",
+      "answer": "Limpiá tus lentes con agua tibia y jabón neutro, nunca con agua caliente. Usá siempre el estuche para guardarlos y evitá dejarlos expuestos al sol o superficies calientes."
+    },
+    {
+      "question": "¿Puedo pedir turnos online?",
+      "answer": "Por supuesto! Podés solicitar tu turno a través de WhatsApp indicando el servicio que necesitás. Te confirmamos la disponibilidad y te mandamos la confirmación del turno."
+    }
+  ]
+}

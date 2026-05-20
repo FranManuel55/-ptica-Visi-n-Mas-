@@ -1,0 +1,143 @@
+---
+import Container from '../ui/Container.astro';
+import WhatsAppButton from '../ui/WhatsAppButton.astro';
+import { siteConfig } from '../../data/siteConfig';
+---
+
+<section id="contacto" class="section-padding relative">
+  <Container>
+    <div class="grid lg:grid-cols-12 gap-12 mb-16 items-end">
+      <div class="lg:col-span-7 reveal">
+        <span class="eyebrow eyebrow-line">Contacto</span>
+        <h2 class="display-h1 mt-6 text-balance">
+          Hablemos.<br />
+          Estamos a un <span class="italic font-light text-accent">mensaje</span>.
+        </h2>
+      </div>
+      <div class="lg:col-span-5 reveal reveal-delay-2">
+        <p class="lead text-pretty">
+          Elegí el canal que prefieras. Te respondemos rápido, sin demoras ni vueltas.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-6 lg:gap-8">
+      <!-- Contact info card -->
+      <div class="lg:col-span-5 bg-white border border-neutral-200 rounded-3xl p-8 lg:p-10 reveal">
+        <div class="space-y-7">
+          <!-- Location -->
+          <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(siteConfig.address.full)}`} target="_blank" rel="noopener noreferrer" class="group flex items-start gap-5">
+            <div class="w-12 h-12 rounded-full bg-warm-100 group-hover:bg-secondary flex items-center justify-center flex-shrink-0 transition-colors duration-300">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-secondary group-hover:text-accent transition-colors">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+            </div>
+            <div class="flex-1">
+              <p class="text-xs uppercase tracking-widest text-neutral-500 font-semibold mb-1">Ubicación</p>
+              <p class="font-display text-lg text-secondary leading-tight">{siteConfig.address.full}</p>
+              <p class="text-sm text-accent mt-2 opacity-0 group-hover:opacity-100 transition-opacity">Cómo llegar →</p>
+            </div>
+          </a>
+
+          <div class="divider-dots"></div>
+
+          <!-- Phone -->
+          <a href={`tel:${siteConfig.phone}`} class="group flex items-start gap-5">
+            <div class="w-12 h-12 rounded-full bg-warm-100 group-hover:bg-secondary flex items-center justify-center flex-shrink-0 transition-colors duration-300">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-secondary group-hover:text-accent transition-colors">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+            </div>
+            <div class="flex-1">
+              <p class="text-xs uppercase tracking-widest text-neutral-500 font-semibold mb-1">Teléfono</p>
+              <p class="font-display text-lg text-secondary leading-tight">{siteConfig.phone}</p>
+              <p class="text-sm text-accent mt-2 opacity-0 group-hover:opacity-100 transition-opacity">Llamar ahora →</p>
+            </div>
+          </a>
+
+          <div class="divider-dots"></div>
+
+          <!-- Email -->
+          <a href={`mailto:${siteConfig.email}`} class="group flex items-start gap-5">
+            <div class="w-12 h-12 rounded-full bg-warm-100 group-hover:bg-secondary flex items-center justify-center flex-shrink-0 transition-colors duration-300">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-secondary group-hover:text-accent transition-colors">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-10 5L2 7"></path>
+              </svg>
+            </div>
+            <div class="flex-1">
+              <p class="text-xs uppercase tracking-widest text-neutral-500 font-semibold mb-1">Email</p>
+              <p class="font-display text-lg text-secondary leading-tight break-all">{siteConfig.email}</p>
+              <p class="text-sm text-accent mt-2 opacity-0 group-hover:opacity-100 transition-opacity">Enviar email →</p>
+            </div>
+          </a>
+
+          <div class="divider-dots"></div>
+
+          <!-- Hours -->
+          <div class="flex items-start gap-5">
+            <div class="w-12 h-12 rounded-full bg-warm-100 flex items-center justify-center flex-shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-secondary">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </div>
+            <div class="flex-1">
+              <p class="text-xs uppercase tracking-widest text-neutral-500 font-semibold mb-2">Horarios</p>
+              <ul class="space-y-1.5 text-sm">
+                {siteConfig.hours.map(h => (
+                  <li class="flex justify-between text-neutral-700">
+                    <span>{h.day}</span>
+                    <span class="font-medium text-secondary">{h.hours}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 pt-8 border-t border-neutral-200">
+          <WhatsAppButton size="lg" variant="accent" message="default" class="w-full justify-center">
+            Escribinos por WhatsApp
+          </WhatsAppButton>
+        </div>
+      </div>
+
+      <!-- Map column -->
+      <div class="lg:col-span-7 relative overflow-hidden rounded-3xl min-h-[500px] placeholder-gradient reveal reveal-delay-2">
+        <!-- Map placeholder with stylized illustration -->
+        <div class="absolute inset-0 flex items-center justify-center">
+          <div class="text-center px-8">
+            <div class="relative inline-block mb-6">
+              <div class="w-20 h-20 rounded-full bg-secondary flex items-center justify-center relative z-10 mx-auto">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-accent">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </div>
+              <div class="absolute inset-0 rounded-full bg-secondary/20 animate-ping"></div>
+            </div>
+            <p class="font-display text-2xl text-secondary mb-2">{siteConfig.name}</p>
+            <p class="text-sm text-neutral-600 mb-6">{siteConfig.address.full}</p>
+            <a
+              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(siteConfig.address.full)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+            >
+              Cómo llegar
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Decorative grid -->
+        <div class="absolute inset-0 pointer-events-none opacity-30" style="background-image: linear-gradient(rgba(15,15,15,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(15,15,15,0.1) 1px, transparent 1px); background-size: 40px 40px;"></div>
+      </div>
+    </div>
+  </Container>
+</section>

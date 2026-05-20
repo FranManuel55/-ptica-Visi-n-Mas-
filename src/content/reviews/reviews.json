@@ -1,0 +1,46 @@
+{
+  "reviews": [
+    {
+      "name": "María García",
+      "rating": 5,
+      "date": "Marzo 2026",
+      "initials": "MG",
+      "text": "Atención excepcional! Me ayudaron a elegir los lentes perfectos para mi rostro. El trato es muy cordial y profesional. Sin dudas la mejor óptica de la zona."
+    },
+    {
+      "name": "Carlos Mendoza",
+      "rating": 5,
+      "date": "Febrero 2026",
+      "initials": "CM",
+      "text": "Gran variedad de marcos y precios accesibles. El optometrista es muy profesional y te explica todo detalladamente. 100% recomendado."
+    },
+    {
+      "name": "Laura Fernández",
+      "rating": 5,
+      "date": "Enero 2026",
+      "initials": "LF",
+      "text": "Llevo años comprando acá y siempre me atendieron de maravilla. Tiene precios competitivos y acepta todas las tarjetas. El local es muy lindo y moderno."
+    },
+    {
+      "name": "Diego Ramírez",
+      "rating": 5,
+      "date": "Marzo 2026",
+      "initials": "DR",
+      "text": "Excelente atención y productos de calidad. Me realizaron un examen de la vista completo y me orientaron sobre las mejores opciones para mi receta. Totalmente recomendado!"
+    },
+    {
+      "name": "Ana Martínez",
+      "rating": 4,
+      "date": "Febrero 2026",
+      "initials": "AM",
+      "text": "Muy buena atención, tenían exactamente lo que buscaba. El único detalle es que a veces hay que esperar un poco por la cantidad de clientes, pero vale la pena."
+    },
+    {
+      "name": "Roberto Sánchez",
+      "rating": 5,
+      "date": "Marzo 2026",
+      "initials": "RS",
+      "text": "Encontré exactamente lo que necesitaba a un precio muy razonable. Aceptan débito y efectivo con descuento. El personal es muy amable y knowledgeable."
+    }
+  ]
+}

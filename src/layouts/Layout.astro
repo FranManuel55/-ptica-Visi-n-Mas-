@@ -1,23 +1,171 @@
-<!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
-</html>
+---
+import '../styles/globals.css';
+import { siteConfig } from '../data/siteConfig';
+import SEO from '../components/SEO.astro';
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+}
+
+const {
+  title = siteConfig.name,
+  description = siteConfig.description,
+  image = '/images/og-image.jpg',
+  noindex = false,
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const socialImageURL = new URL(image, Astro.site);
+
+const jsonLdLocalBusiness = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: siteConfig.name,
+  image: socialImageURL.toString(),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: siteConfig.address.street,
+    addressLocality: siteConfig.address.city,
+    addressRegion: siteConfig.address.province,
+    postalCode: siteConfig.address.postalCode,
+    addressCountry: 'AR',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: siteConfig.coordinates.lat,
+    longitude: siteConfig.coordinates.lng,
+  },
+  telephone: siteConfig.phone,
+  email: siteConfig.email,
+  url: siteConfig.url,
+  openingHoursSpecification: siteConfig.hours.map(h => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: h.day.includes('Lunes') ? 'Monday' :
+               h.day.includes('Martes') ? 'Tuesday' :
+               h.day.includes('Miércoles') ? 'Wednesday' :
+               h.day.includes('Jueves') ? 'Thursday' :
+               h.day.includes('Viernes') ? 'Friday' :
+               h.day.includes('Sábados') ? 'Saturday' : 'Sunday',
+    opens: h.hours.split(',')[0]?.trim() || '09:00',
+    closes: h.hours.split(',')[1]?.trim() || '20:00',
+  })),
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: siteConfig.rating.average,
+    reviewCount: siteConfig.rating.count,
+  },
+  priceRange: '$$',
+};
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="canonical" href={canonicalURL} />
+
+    <SEO
+      title={title}
+      description={description}
+      canonicalURL={canonicalURL.toString()}
+      image={socialImageURL.toString()}
+      noindex={noindex}
+    />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+
+    <meta name="generator" content={Astro.generator} />
+
+    <script is:inline>
+      // Premium scroll reveal observer
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -80px 0px' });
+
+        const observeElements = () => {
+          document.querySelectorAll('.reveal, .animate-on-scroll').forEach(el => {
+            observer.observe(el);
+          });
+        };
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', observeElements);
+        } else {
+          observeElements();
+        }
+      }
+
+      // Smooth scroll for anchor links
+      document.addEventListener('click', (e) => {
+        const link = e.target.closest('a[href^="#"]');
+        if (link) {
+          const targetId = link.getAttribute('href');
+          if (targetId && targetId.length > 1) {
+            const target = document.querySelector(targetId);
+            if (target) {
+              e.preventDefault();
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          }
+        }
+      });
+    </script>
+  </head>
+  <body class="min-h-screen">
+    <slot />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLdLocalBusiness)} />
+
+    <!-- PLACEHOLDER: Analytics - Descomentar y configurar -->
+    <!-- Google Analytics 4 -->
+    <!--
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXXXX');
+    </script>
+    -->
+
+    <!-- Meta Pixel -->
+    <!--
+    <script>
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', 'XXXXXXXXXX');
+      fbq('track', 'PageView');
+    </script>
+    <noscript>
+      <img height="1" width="1" style="display:none"
+           src="https://www.facebook.com/tr?id=XXXXXXXXXX&ev=PageView&noscript=1"/>
+    </noscript>
+    -->
+
+    <!-- Google Tag Manager -->
+    <!--
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-XXXXXXX');</script>
+    -->
+  </body>
+</html>

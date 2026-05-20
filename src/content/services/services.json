@@ -1,0 +1,40 @@
+{
+  "services": [
+    {
+      "title": "Lentes de Contacto",
+      "description": "Amplia gama de lentes de contacto blandos y rígidos para corrección de miopía, hipermetropía, astigmatismo y presbicia. Incluye examen de adaptación.",
+      "icon": "Eye",
+      "featured": true
+    },
+    {
+      "title": "Anteojos de Sol",
+      "description": "Colección de lentes de sol con protección UV total. Marcas exclusivas y diseños modernos que combinan estilo con salud visual.",
+      "icon": "Sun",
+      "featured": true
+    },
+    {
+      "title": "Lentes con Receta",
+      "description": "Anteojos personalizados con tu graduación exacta. Amplia selección de marcos de diferentes materiales, estilos y precios.",
+      "icon": "Glasses",
+      "featured": true
+    },
+    {
+      "title": "Examen de la Vista",
+      "description": "Evaluación completa de tu salud visual realizada por optometristas profesionales con equipamiento de última generación.",
+      "icon": "ClipboardList",
+      "featured": false
+    },
+    {
+      "title": "Accesorios",
+      "description": "Estuches, líquidos de limpieza, goteros y todo lo que necesitás para el cuidado de tus lentes y anteojos.",
+      "icon": "ShoppingBag",
+      "featured": false
+    },
+    {
+      "title": "Reparaciones",
+      "description": "Servicio de ajustes, cambio de piezas y reparaciones menores para que tus anteojos queden como nuevos.",
+      "icon": "Wrench",
+      "featured": false
+    }
+  ]
+}

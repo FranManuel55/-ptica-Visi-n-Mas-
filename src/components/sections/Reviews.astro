@@ -1,0 +1,140 @@
+---
+import Container from '../ui/Container.astro';
+import { siteConfig } from '../../data/siteConfig';
+import reviewsData from '../../content/reviews/reviews.json';
+
+const reviews = reviewsData.reviews || reviewsData;
+
+function getInitials(name: string): string {
+  return name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+}
+---
+
+<section id="resenas" class="section-padding relative">
+  <Container>
+    <div class="grid lg:grid-cols-12 gap-12 mb-16 items-end">
+      <div class="lg:col-span-7 reveal">
+        <span class="eyebrow eyebrow-line">Reseñas</span>
+        <h2 class="display-h1 mt-6 text-balance">
+          Lo que dicen<br />
+          quienes <span class="italic font-light text-accent">nos eligen</span>.
+        </h2>
+      </div>
+      <div class="lg:col-span-5 reveal reveal-delay-2">
+        <p class="lead text-pretty">
+          Más de 5.000 clientes confían en nosotros. Estas son algunas de sus historias.
+        </p>
+      </div>
+    </div>
+
+    <!-- Big rating card -->
+    <div class="grid lg:grid-cols-12 gap-6 mb-12 reveal">
+      <div class="lg:col-span-5 relative overflow-hidden rounded-3xl bg-secondary text-white p-8 lg:p-10">
+        <div class="relative z-10">
+          <div class="flex items-baseline gap-3 mb-6">
+            <span class="font-display text-7xl lg:text-8xl font-light leading-none">
+              {siteConfig.rating.average}
+            </span>
+            <span class="font-display text-3xl text-accent">/5</span>
+          </div>
+          <div class="flex items-center gap-1 mb-4">
+            {Array.from({ length: 5 }).map((_, i) => (
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                class={i < Math.round(siteConfig.rating.average) ? 'text-accent' : 'text-neutral-700'}
+              >
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+            ))}
+          </div>
+          <p class="text-white/70 text-sm mb-8">
+            Basado en <strong class="text-white font-medium">{siteConfig.rating.count}+ reseñas verificadas</strong> en Google
+          </p>
+          <a
+            href="https://www.google.com/maps/place/Optica+Vision+Mas"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 text-sm font-medium text-accent hover:text-white transition-colors"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M22 12.05c0-5.52-4.48-10-10-10s-10 4.48-10 10c0 4.84 3.44 8.87 8 9.8V15h-2.4v-3H10V9.5c0-2.32 1.4-3.6 3.55-3.6 1.02 0 2.08.18 2.08.18v2.5h-1.18c-1.16 0-1.55.73-1.55 1.49V12h2.66l-.42 3h-2.24v6.85c4.56-.93 8-4.96 8-9.8z" opacity="0"/>
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+            </svg>
+            Ver todas las reseñas
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </a>
+        </div>
+        <!-- Decorative quote -->
+        <div class="absolute top-4 right-6 font-display text-[200px] leading-none text-white/5 select-none pointer-events-none">"</div>
+      </div>
+
+      <!-- Featured review -->
+      <div class="lg:col-span-7 bg-white border border-neutral-200 rounded-3xl p-8 lg:p-10 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-1 mb-6">
+            {Array.from({ length: 5 }).map(() => (
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" class="text-accent">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+            ))}
+          </div>
+          <blockquote class="font-display text-2xl lg:text-3xl text-secondary leading-snug text-balance">
+            "{reviews[0]?.text || 'Atención excepcional.'}"
+          </blockquote>
+        </div>
+        <div class="flex items-center gap-4 mt-8 pt-8 border-t border-neutral-200">
+          <div class="w-12 h-12 rounded-full bg-warm-100 flex items-center justify-center font-display text-secondary">
+            {reviews[0]?.initials || getInitials(reviews[0]?.name || 'MG')}
+          </div>
+          <div>
+            <p class="font-medium text-secondary">{reviews[0]?.name}</p>
+            <p class="text-sm text-neutral-500">{reviews[0]?.date} · Cliente verificado</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Other reviews grid -->
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+      {reviews.slice(1, 7).map((review, index) => (
+        <article class={`group relative bg-white border border-neutral-200 rounded-2xl p-7 hover:border-accent hover:shadow-card-hover transition-all duration-500 reveal reveal-delay-${(index % 6) + 1}`}>
+          <div class="flex items-center gap-1 mb-4">
+            {Array.from({ length: 5 }).map((_, i) => (
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill={i < review.rating ? 'currentColor' : 'none'}
+                stroke="currentColor"
+                stroke-width="2"
+                class={i < review.rating ? 'text-accent' : 'text-neutral-300'}
+              >
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+            ))}
+          </div>
+
+          <p class="text-secondary text-[15px] leading-relaxed mb-6 min-h-[120px]">"{review.text}"</p>
+
+          <div class="flex items-center gap-3 pt-5 border-t border-neutral-200">
+            <div class="w-10 h-10 rounded-full bg-warm-100 group-hover:bg-accent flex items-center justify-center font-display text-sm text-secondary group-hover:text-white transition-all duration-500">
+              {review.initials || getInitials(review.name)}
+            </div>
+            <div class="min-w-0">
+              <p class="font-medium text-secondary text-sm truncate">{review.name}</p>
+              <p class="text-xs text-neutral-500">{review.date}</p>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </Container>
+</section>
